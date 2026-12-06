@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathPro Pro - Scientific & Engineering Suite</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="light-theme">
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <!-- Left Collapsible Sidebar -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <span class="brand-icon">&Sigma;</span>
+        <div>
+          <h2>MathPro <span class="pro-badge">PRO</span></h2>
+          <small>Scientific &amp; Math Suite</small>
+        </div>
+      </div>
+      <button id="closeSidebarBtn" class="close-btn" aria-label="Close Menu">&times;</button>
+    </div>
+
+    <div class="sidebar-section">CALCULATOR</div>
+    <nav class="sidebar-nav">
+      <button type="button" class="nav-item" data-mode="standard">➕ Standard</button>
+      <button type="button" class="nav-item active" data-mode="scientific">🧮 Scientific</button>
+      <button type="button" class="nav-item" data-mode="graphing">📈 Graphing</button>
+      <button type="button" class="nav-item" data-mode="programmer">💻 Programmer</button>
+      <button type="button" class="nav-item" data-mode="date">📅 Date calculation</button>
+      <button type="button" class="nav-item" data-mode="equation">🔢 Quadratic Solver</button>
+      <button type="button" class="nav-item" data-mode="matrix">▦ Matrix (2×2)</button>
+      <button type="button" class="nav-item" data-mode="statistics">📊 Statistics</button>
+      <button type="button" class="nav-item" data-mode="numbers">01 Number Systems</button>
+      <button type="button" class="nav-item" data-mode="mathai">🤖 Offline Math AI Pro</button>
+    </nav>
+
+    <div class="sidebar-section">CONVERTER</div>
+    <nav class="sidebar-nav">
+      <button type="button" class="nav-item" data-mode="currency">💱 Currency</button>
+      <button type="button" class="nav-item" data-mode="volume">🧪 Volume</button>
+      <button type="button" class="nav-item" data-mode="length">📏 Length</button>
+      <button type="button" class="nav-item" data-mode="weight">⚖️ Weight and mass</button>
+      <button type="button" class="nav-item" data-mode="temperature">🌡️ Temperature</button>
+      <button type="button" class="nav-item" data-mode="energy">🔥 Energy</button>
+      <button type="button" class="nav-item" data-mode="area">📐 Area</button>
+      <button type="button" class="nav-item" data-mode="speed">🏃 Speed</button>
+      <button type="button" class="nav-item" data-mode="time">⏱️ Time</button>
+      <button type="button" class="nav-item" data-mode="power">⚡ Power</button>
+      <button type="button" class="nav-item" data-mode="data">💾 Data</button>
+      <button type="button" class="nav-item" data-mode="pressure">⏲️ Pressure</button>
+      <button type="button" class="nav-item" data-mode="angle">📐 Angle</button>
+    </nav>
+
+    <div class="sidebar-section">TOOLS &amp; DATA</div>
+    <nav class="sidebar-nav">
+      <button type="button" class="nav-item" id="openHistoryBtn">🕒 History</button>
+      <button type="button" class="nav-item" id="clearAllDataBtn">🗑 Reset History</button>
+    </nav>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="app-container">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="menuToggleBtn" class="menu-toggle-btn" aria-label="Open Menu">&#9776;</button>
+        <div>
+          <h1 id="workspaceTitle">Scientific Calculator</h1>
+          <p class="subtitle" id="statusSubtitle">Ready • Offline PWA Enabled</p>
+        </div>
+      </div>
+      <button type="button" id="themeToggleBtn" class="theme-btn" aria-label="Toggle Theme">&#9728;</button>
+    </header>
+
+    <!-- 0. STANDARD CALCULATOR PANEL -->
+    <section id="standardPanel" class="calculator-card hidden">
+      <div class="mode-bar">
+        <div class="left-badges">
+          <span class="mode-label">STANDARD CALCULATOR</span>
+          <span id="stdMemIndicator" class="mem-pill hidden">M</span>
+        </div>
+      </div>
+
+      <div class="display-box">
+        <div class="display-top-row">
+          <div id="stdExpressionDisplay" class="expression-text">Ready to calculate</div>
+          <button type="button" id="copyStdResultBtn" class="copy-btn" title="Copy Result">Copy</button>
+        </div>
+        <div id="stdResultDisplay" class="result-text">0</div>
+      </div>
+
+      <div class="mem-strip">
+        <button type="button" class="mem-key" data-std-mem="MC">MC</button>
+        <button type="button" class="mem-key" data-std-mem="MR">MR</button>
+        <button type="button" class="mem-key" data-std-mem="M+">M+</button>
+        <button type="button" class="mem-key" data-std-mem="M-">M-</button>
+        <button type="button" class="mem-key" data-std-mem="MS">MS</button>
+      </div>
+
+      <div class="keypad">
+        <button type="button" class="key fn" data-std-action="percent">%</button>
+        <button type="button" class="key fn" data-std-action="ce">CE</button>
+        <button type="button" class="key danger" data-std-action="clear">C</button>
+        <button type="button" class="key danger" data-std-action="backspace">DEL</button>
+
+        <button type="button" class="key fn" data-std-action="inv">1/x</button>
+        <button type="button" class="key fn" data-std-action="pow2">x²</button>
+        <button type="button" class="key fn" data-std-action="sqrt">&radic;x</button>
+        <button type="button" class="key op" data-std-action="insert" data-val="/">&divide;</button>
+
+        <button type="button" class="key num" data-std-action="insert" data-val="7">7</button>
+        <button type="button" class="key num" data-std-action="insert" data-val="8">8</button>
+        <button type="button" class="key num" data-std-action="insert" data-val="9">9</button>
+        <button type="button" class="key op" data-std-action="insert" data-val="*">&times;</button>
+
+        <button type="button" class="key num" data-std-action="insert" data-val="4">4</button>
+        <button type="button" class="key num" data-std-action="insert" data-val="5">5</button>
+        <button type="button" class="key num" data-std-action="insert" data-val="6">6</button>
+        <button type="button" class="key op" data-std-action="insert" data-val="-">&minus;</button>
+
+        <button type="button" class="key num" data-std-action="insert" data-val="1">1</button>
+        <button type="button" class="key num" data-std-action="insert" data-val="2">2</button>
+        <button type="button" class="key num" data-std-action="insert" data-val="3">3</button>
+        <button type="button" class="key op" data-std-action="insert" data-val="+">+</button>
+
+        <button type="button" class="key fn" data-std-action="negate">+/-</button>
+        <button type="button" class="key num" data-std-action="insert" data-val="0">0</button>
+        <button type="button" class="key num" data-std-action="insert" data-val=".">.</button>
+        <button type="button" class="key equals" data-std-action="calculate">=</button>
+      </div>
+    </section>
+
+    <!-- 1. SCIENTIFIC CALCULATOR PANEL -->
+    <main id="scientificPanel" class="calculator-card">
+      <div class="mode-bar">
+        <div class="left-badges">
+          <span class="mode-label">SCIENTIFIC PRO</span>
+          <span id="memIndicator" class="mem-pill hidden">M</span>
+        </div>
+        <div class="angle-toggle">
+          <button type="button" id="degBtn" class="angle-btn active">DEG</button>
+          <button type="button" id="radBtn" class="angle-btn">RAD</button>
+        </div>
+      </div>
+
+      <div class="display-box">
+        <div class="display-top-row">
+          <div id="expressionDisplay" class="expression-text">Ready to calculate</div>
+          <button type="button" id="copyResultBtn" class="copy-btn" title="Copy Result">Copy</button>
+        </div>
+        <div id="resultDisplay" class="result-text">0</div>
+      </div>
+
+      <!-- Memory Strip -->
+      <div class="mem-strip">
+        <button type="button" class="mem-key" data-mem="MC">MC</button>
+        <button type="button" class="mem-key" data-mem="MR">MR</button>
+        <button type="button" class="mem-key" data-mem="M+">M+</button>
+        <button type="button" class="mem-key" data-mem="M-">M-</button>
+        <button type="button" class="mem-key" id="shift2ndBtn">2nd</button>
+      </div>
+
+      <div class="keypad">
+        <button type="button" class="key fn" id="trig1" data-action="fn" data-val="sin(">sin</button>
+        <button type="button" class="key fn" id="trig2" data-action="fn" data-val="cos(">cos</button>
+        <button type="button" class="key fn" id="trig3" data-action="fn" data-val="tan(">tan</button>
+        <button type="button" class="key fn" data-action="fn" data-val="asin(">sin⁻¹</button>
+        <button type="button" class="key fn" data-action="fn" data-val="acos(">cos⁻¹</button>
+
+        <button type="button" class="key fn" data-action="fn" data-val="atan(">tan⁻¹</button>
+        <button type="button" class="key fn" data-action="fn" data-val="sqrt(">&radic;x</button>
+        <button type="button" class="key fn" id="powKey" data-action="pow2">x²</button>
+        <button type="button" class="key fn" data-action="insert" data-val="^">xʸ</button>
+        <button type="button" class="key fn" data-action="fact">n!</button>
+
+        <button type="button" class="key fn" data-action="fn" data-val="log(">log</button>
+        <button type="button" class="key fn" data-action="fn" data-val="ln(">ln</button>
+        <button type="button" class="key fn" data-action="insert" data-val="π">&pi;</button>
+        <button type="button" class="key fn" data-action="insert" data-val="e">e</button>
+        <button type="button" class="key fn" data-action="inv">1/x</button>
+
+        <button type="button" class="key fn" data-action="insert" data-val="(">(</button>
+        <button type="button" class="key fn" data-action="insert" data-val=")">)</button>
+        <button type="button" class="key fn" data-action="insert" data-val="%">%</button>
+        <button type="button" class="key fn" data-action="fn" data-val="abs(">abs</button>
+        <button type="button" class="key fn" data-action="fn" data-val="cbrt(">&#8731;x</button>
+
+        <button type="button" class="key num" data-action="insert" data-val="7">7</button>
+        <button type="button" class="key num" data-action="insert" data-val="8">8</button>
+        <button type="button" class="key num" data-action="insert" data-val="9">9</button>
+        <button type="button" class="key danger" data-action="backspace">DEL</button>
+        <button type="button" class="key danger" data-action="clear">AC</button>
+
+        <button type="button" class="key num" data-action="insert" data-val="4">4</button>
+        <button type="button" class="key num" data-action="insert" data-val="5">5</button>
+        <button type="button" class="key num" data-action="insert" data-val="6">6</button>
+        <button type="button" class="key op" data-action="insert" data-val="*">&times;</button>
+        <button type="button" class="key op" data-action="insert" data-val="/">&divide;</button>
+
+        <button type="button" class="key num" data-action="insert" data-val="1">1</button>
+        <button type="button" class="key num" data-action="insert" data-val="2">2</button>
+        <button type="button" class="key num" data-action="insert" data-val="3">3</button>
+        <button type="button" class="key op" data-action="insert" data-val="+">+</button>
+        <button type="button" class="key op" data-action="insert" data-val="-">&minus;</button>
+
+        <button type="button" class="key num" data-action="insert" data-val="0">0</button>
+        <button type="button" class="key num" data-action="insert" data-val=".">.</button>
+        <button type="button" class="key fn" data-action="ans">ANS</button>
+        <button type="button" class="key equals span-2" data-action="calculate">=</button>
+      </div>
+    </main>
+
+    <!-- 2. GRAPHING PANEL -->
+    <section id="graphingPanel" class="calculator-card hidden">
+      <div class="mode-bar">
+        <span class="mode-label">FUNCTION GRAPH PLOTTER f(x)</span>
+        <div class="zoom-controls">
+          <button type="button" id="zoomInBtn" class="small-btn">+</button>
+          <button type="button" id="zoomOutBtn" class="small-btn">-</button>
+        </div>
+      </div>
+      <div class="tool-row">
+        <input id="graphFuncInput" type="text" class="text-input" placeholder="e.g. sin(x), x^2 - 4" value="sin(x)" />
+        <button type="button" id="plotGraphBtn" class="action-btn">Plot</button>
+      </div>
+      <canvas id="graphCanvas" width="560" height="330" class="graph-canvas"></canvas>
+    </section>
+
+    <!-- 2b. PROGRAMMER CALCULATOR PANEL -->
+    <section id="programmerPanel" class="calculator-card hidden">
+      <div class="mode-bar">
+        <span class="mode-label">PROGRAMMER CALCULATOR (HEX / DEC / OCT / BIN)</span>
+      </div>
+      <div class="tool-row">
+        <input id="progInputA" type="text" class="text-input" placeholder="Value A" value="255" />
+        <select id="progBase" class="select-input">
+          <option value="10" selected>DEC (10)</option>
+          <option value="16">HEX (16)</option>
+          <option value="8">OCT (8)</option>
+          <option value="2">BIN (2)</option>
+        </select>
+        <select id="progOp" class="select-input">
+          <option value="none">Convert Only</option>
+          <option value="+">+ (Add)</option>
+          <option value="-">- (Subtract)</option>
+          <option value="*">* (Multiply)</option>
+          <option value="/">/ (Integer Div)</option>
+          <option value="&amp;">AND (&amp;)</option>
+          <option value="|">OR (|)</option>
+          <option value="^">XOR (^)</option>
+          <option value="&lt;&lt;">Shift Left (&lt;&lt;)</option>
+          <option value="&gt;&gt;">Shift Right (&gt;&gt;)</option>
+        </select>
+        <input id="progInputB" type="text" class="text-input" placeholder="Value B (if op)" value="0" />
+        <button type="button" id="progCalcBtn" class="action-btn">Compute</button>
+      </div>
+      <div id="progResult" class="result-box">HEX: FF | DEC: 255 | OCT: 377 | BIN: 11111111</div>
+    </section>
+
+    <!-- 2c. DATE CALCULATION PANEL -->
+    <section id="dateCalcPanel" class="calculator-card hidden">
+      <div class="mode-bar">
+        <span class="mode-label">DATE CALCULATION</span>
+      </div>
+      <div class="coeff-grid">
+        <div>
+          <label for="dateFrom">From Date</label>
+          <input id="dateFrom" type="date" class="text-input" />
+        </div>
+        <div>
+          <label for="dateTo">To Date</label>
+          <input id="dateTo" type="date" class="text-input" />
+        </div>
+        <div>
+          <label for="dateDaysOffset">Add / Subtract Days</label>
+          <input id="dateDaysOffset" type="number" class="text-input" value="7" />
+        </div>
+      </div>
+      <div class="tool-row mt-10">
+        <button type="button" id="calcDateDiffBtn" class="action-btn">Difference Between Dates</button>
+        <button type="button" id="calcDateAddBtn" class="action-btn">Add / Subtract Days</button>
+      </div>
+      <div id="dateCalcResult" class="result-box">Date calculation results will appear here</div>
+    </section>
+
+    <!-- 3. EQUATION SOLVER PANEL -->
+    <section id="equationPanel" class="calculator-card hidden">
+      <div class="mode-bar">
+        <span class="mode-label">QUADRATIC SOLVER (ax² + bx + c = 0)</span>
+      </div>
+      <div class="coeff-grid">
+        <div>
+          <label for="coeffA">a</label>
+          <input id="coeffA" type="number" step="any" class="text-input" value="1" />
+        </div>
+        <div>
+          <label for="coeffB">b</label>
+          <input id="coeffB" type="number" step="any" class="text-input" value="-5" />
+        </div>
+        <div>
+          <label for="coeffC">c</label>
+          <input id="coeffC" type="number" step="any" class="text-input" value="6" />
+        </div>
+      </div>
+      <button type="button" id="solveQuadBtn" class="action-btn full-width">Solve Equation</button>
+      <div id="quadResult" class="result-box">Roots will appear here</div>
+    </section>
+
+    <!-- 4. MATRIX 2x2 PANEL -->
+    <section id="matrixPanel" class="calculator-card hidden">
+      <div class="mode-bar">
+        <span class="mode-label">2×2 MATRIX CALCULATOR</span>
+      </div>
+      <div class="matrix-pair">
+        <div>
+          <p class="mini-label">Matrix A</p>
+          <div class="mat-grid">
+            <input id="a11" type="number" step="any" class="text-input" value="2" />
+            <input id="a12" type="number" step="any" class="text-input" value="1" />
+            <input id="a21" type="number" step="any" class="text-input" value="3" />
+            <input id="a22" type="number" step="any" class="text-input" value="4" />
+          </div>
+        </div>
+        <div>
+          <p class="mini-label">Matrix B</p>
+          <div class="mat-grid">
+            <input id="b11" type="number" step="any" class="text-input" value="1" />
+            <input id="b12" type="number" step="any" class="text-input" value="0" />
+            <input id="b21" type="number" step="any" class="text-input" value="2" />
+            <input id="b22" type="number" step="any" class="text-input" value="5" />
+          </div>
+        </div>
+      </div>
+      <div class="tool-row mt-10">
+        <button type="button" id="matAddBtn" class="action-btn">A + B</button>
+        <button type="button" id="matMulBtn" class="action-btn">A × B</button>
+        <button type="button" id="matDetBtn" class="action-btn">det(A)</button>
+      </div>
+      <div id="matrixResult" class="result-box">Matrix result will appear here</div>
+    </section>
+
+    <!-- 5. STATISTICS PANEL -->
+    <section id="statisticsPanel" class="calculator-card hidden">
+      <div class="mode-bar">
+        <span class="mode-label">DESCRIPTIVE STATISTICS</span>
+      </div>
+      <div class="tool-row">
+        <input id="statsInput" type="text" class="text-input" placeholder="Comma separated numbers e.g. 10, 20, 30, 40" value="12, 15, 18, 22, 30" />
+        <button type="button" id="calcStatsBtn" class="action-btn">Calculate</button>
+      </div>
+      <div id="statsResult" class="result-box">Mean, Median, Sum &amp; Count will appear here</div>
+    </section>
+
+    <!-- 6. NUMBER SYSTEMS CONVERTER PANEL -->
+    <section id="numbersPanel" class="calculator-card hidden">
+      <div class="mode-bar">
+        <span class="mode-label">BASE CONVERTER (DEC / BIN / OCT / HEX)</span>
+      </div>
+      <div class="tool-row">
+        <input id="baseInput" type="text" class="text-input" placeholder="Enter value" value="255" />
+        <select id="baseFrom" class="select-input">
+          <option value="10">Decimal (10)</option>
+          <option value="2">Binary (2)</option>
+          <option value="8">Octal (8)</option>
+          <option value="16">Hex (16)</option>
+        </select>
+        <button type="button" id="convertBaseBtn" class="action-btn">Convert</button>
+      </div>
+      <div class="base-grid">
+        <div class="base-card"><span>DEC</span><strong id="outDec">255</strong></div>
+        <div class="base-card"><span>BIN</span><strong id="outBin">11111111</strong></div>
+        <div class="base-card"><span>OCT</span><strong id="outOct">377</strong></div>
+        <div class="base-card"><span>HEX</span><strong id="outHex">FF</strong></div>
+      </div>
+    </section>
+
+    <!-- 7. UNIVERSAL UNIT CONVERTER PANEL -->
+    <section id="unitConverterPanel" class="calculator-card hidden">
+      <div class="mode-bar">
+        <span id="unitConverterBadge" class="mode-label">UNIT CONVERTER</span>
+      </div>
+      <div class="tool-row">
+        <input id="unitValueInput" type="number" step="any" class="text-input" value="1" />
+        <select id="unitFromSelect" class="select-input"></select>
+        <select id="unitToSelect" class="select-input"></select>
+        <button type="button" id="convertUnitBtn" class="action-btn">Convert</button>
+      </div>
+      <div id="unitConverterResult" class="result-box">Converted value will appear here</div>
+    </section>
+
+    <!-- 8. PROFESSIONAL OFFLINE MATH AI + INSTANT CAMERA SOLVER -->
+    <section id="mathAiPanel" class="calculator-card hidden">
+      <div class="mode-bar">
+        <div class="left-badges">
+          <span class="mode-label">MATH AI PRO • CAMERA AUTO-SOLVE &amp; STEP EXPLANATION</span>
+        </div>
+        <span id="mathAiEngineBadge" class="mem-pill">100% OFFLINE ENGINE</span>
+      </div>
+
+      <div class="tool-row ai-camera-bar">
+        <button type="button" id="openCameraBtn" class="action-btn">📷 Open Camera</button>
+        <button type="button" id="snapAndSolveBtn" class="action-btn ai-snap-btn hidden">📸 Snap &amp; Solve Now</button>
+        <button type="button" id="closeCameraBtn" class="small-btn hidden">✖ Stop Camera</button>
+        <label class="small-btn ai-upload-label">
+          🖼️ Upload &amp; Auto-Solve Photo
+          <input id="mathImageUpload" type="file" accept="image/*" capture="environment" style="display:none" />
+        </label>
+      </div>
+
+      <div id="cameraStage" class="ai-camera-stage hidden">
+        <video id="mathCameraVideo" autoplay playsinline muted class="ai-video"></video>
+        <canvas id="mathSnapshotCanvas" class="ai-canvas hidden"></canvas>
+        <div id="cameraOcrStatus" class="ai-status-text">
+          Align math problem inside camera view and tap "Snap &amp; Solve Now".
+        </div>
+      </div>
+
+      <div class="tool-row mt-10">
+        <input
+          id="mathAiInput"
+          type="text"
+          class="text-input"
+          placeholder="e.g. 2x + y = 7, x - y = 2 | x^2 - 5x + 6 = 0 | derivative of 3x^3 + 2x^2 - 5x + 7 | integrate x^2 from 0 to 3"
+          value="x^2 - 5x + 6 = 0"
+        />
+        <button type="button" id="solveMathAiBtn" class="action-btn">Solve &amp; Explain</button>
+      </div>
+
+      <div class="tool-row mt-10 ai-samples-row">
+        <button type="button" class="small-btn ai-sample-btn" data-q="2x + y = 7, x - y = 2">2×2 System</button>
+        <button type="button" class="small-btn ai-sample-btn" data-q="x^2 - 5x + 6 = 0">Quadratic Steps</button>
+        <button type="button" class="small-btn ai-sample-btn" data-q="derivative of 3x^3 + 2x^2 - 5x + 7">Derivative d/dx</button>
+        <button type="button" class="small-btn ai-sample-btn" data-q="integrate x^2 + 4x + 1">Integral ∫dx</button>
+        <button type="button" class="small-btn ai-sample-btn" data-q="integrate x^2 from 0 to 3">Definite ∫₀³ x²dx</button>
+        <button type="button" class="small-btn ai-sample-btn" data-q="10C3 + 5P2 + gcd(48, 18)">nCr / nPr / GCD</button>
+        <button type="button" class="small-btn ai-sample-btn" data-q="y = x^2 - 4">Plot y = x² - 4</button>
+      </div>
+
+      <div id="mathAiResult" class="result-box ai-solution-box mt-10">
+        Step-by-step solution and explanation will appear here.
+      </div>
+
+      <div id="mathAiGraphWrap" class="hidden mt-10">
+        <div class="mode-bar">
+          <span class="mode-label">FUNCTION GRAPH VISUALIZATION</span>
+        </div>
+        <canvas id="mathAiGraphCanvas" width="560" height="230" class="graph-canvas ai-mini-graph"></canvas>
+      </div>
+    </section>
+
+    <!-- HISTORY PANEL -->
+    <section id="historyPanel" class="history-panel hidden">
+      <div class="history-header">
+        <h3>Saved History</h3>
+        <div>
+          <button type="button" id="clearHistoryBtn" class="small-btn">Clear</button>
+          <button type="button" id="closeHistoryBtn" class="small-btn">Close</button>
+        </div>
+      </div>
+      <ul id="historyList" class="history-list">
+        <li class="empty-history">No calculations yet.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- Auto-dismissing Toast Notification (3.5s) -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
